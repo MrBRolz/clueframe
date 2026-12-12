@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f3f7fa" />
+    <title>Clueframe — Camera field guide</title>
+    <meta
+      name="description"
+      content="Take a photo, tap the details and solve a visual quiz. A camera field guide powered by Pollinations."
+    />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.54/dist/connect.js"
+    ></script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="logo" href="./"
+          ><img src="mark.svg" alt="" width="40" height="40" />Clueframe</a
+        >
+        <button id="journal" class="bare" data-i="book">
+          <span data-t="Fieldbook|Sổ tay"></span>
+        </button>
+        <button class="bare" id="language" data-i="globe">
+          <span>EN</span>
+        </button>
+        <polli-connect
+          id="connect"
+          label="Connect"
+          budget="0.01"
+          expiry="1"
+          models="openai/gpt-5.4-nano"
+        ></polli-connect>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1 data-t="Explore a photo|Khám phá qua ảnh"></h1>
+          <p
+            data-t="Tap a marker to discover what each detail tells you.|Chạm vào điểm đánh dấu để tìm hiểu từng chi tiết."
+          ></p>
+        </div>
+        <div class="actions">
+          <button id="camera" data-i="cam" class="primary">
+            <span data-t="Open camera|Mở camera"></span>
+          </button>
+          <button id="upload" data-i="image">
+            <span data-t="Upload photo|Tải ảnh lên"></span>
+          </button>
+          <input id="file" type="file" accept="image/*" hidden />
+        </div>
+      </div>
+      <div class="spread">
+        <section id="stage">
+          <div id="picture">
+            <img id="photo" alt="" src="./frog.jpg" draggable="false" />
+            <div id="markers"></div>
+          </div>
+          <div id="stamp"></div>
+          <button
+            class="circle"
+            id="full"
+            data-i="expand"
+            aria-label="Zoom"
+          ></button>
+        </section>
+        <article>
+          <section id="notes">
+            <div class="row">
+              <strong
+                class="eyebrow"
+                data-i="book"
+                data-t="Field notes|Ghi chú"
+              ></strong
+              ><button class="circle" id="listen" data-i="volume"></button
+              ><button class="circle" id="save" data-i="bookmark"></button>
+            </div>
+            <h2 id="subject"></h2>
+            <p id="summary"></p>
+            <div id="tabs"></div>
+            <div id="detail" aria-live="polite"></div>
+            <div class="actions">
+              <button id="quiz" data-i="target">
+                <span data-t="Try the quiz|Thử sức"></span>
+              </button>
+              <button id="ask" class="bare" data-i="ask">
+                <span data-t="Ask about photo|Hỏi về ảnh"></span>
+              </button>
+            </div>
+          </section>
+          <section id="form" hidden>
+            <button class="bare back" id="back" data-i="back">
+              <span data-t="Back|Quay lại"></span>
+            </button>
+            <h2 data-t="Look closer|Nhìn kỹ hơn"></h2>
+            <p
+              data-t="Tap the photo to focus on a detail, or explore the whole frame.|Chạm vào ảnh để chọn chi tiết hoặc khám phá toàn bộ ảnh."
+            ></p>
+            <button
+              id="clear"
+              class="bare"
+              hidden
+              data-t="Clear focus ×|Bỏ chọn ×"
+            ></button>
+            <textarea id="question" maxlength="320" rows="3"></textarea>
+            <button id="send" class="primary" data-i="scan">
+              <span data-t="Explain photo|Giải thích ảnh"></span>
+            </button>
+            <p class="fine" id="cost"></p>
+            <p role="status" id="status"></p>
+          </section>
+        </article>
+      </div>
+      <footer>
+        <a
+          href="https://pollinations.ai/?ref=badge"
+          target="_blank"
+          rel="noopener"
+          >Made with Pollinations.ai ↗</a
+        >
+        <button id="demo" class="bare" data-t="Sample photo|Ảnh mẫu"></button>
+        <button
+          id="about"
+          class="bare"
+          data-t="Privacy & credits|Riêng tư & nguồn"
+        ></button>
+      </footer>
+    </main>
+    <dialog id="modal">
+      <div class="row">
+        <h2 id="heading"></h2>
+        <button
+          class="circle"
+          id="close"
+          data-i="close"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+  </body>
+</html>
